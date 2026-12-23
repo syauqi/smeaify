@@ -1,123 +1,118 @@
-<h1 align="center">Selamat datang di repository Smeaify! 👋🏻</h1>
+# Smeaify
+
+Smeaify is a school website with a small admin panel for student records, schedules, subject enrollment and grades. It was made in 2020 as a student project for a vocational high school (SMK), in plain PHP without a framework. It is not an official school website.
+
+Bahasa Indonesia: lihat [ringkasan di bawah](#ringkasan-bahasa-indonesia).
 
 ![smeaify-preview](https://user-images.githubusercontent.com/46257169/173156058-c94863d6-c9fb-4d68-a9a1-0583f549440e.png)
 
-<p></p>
+## Status
 
-<h4 align="center">Website pengelolaan data dan nilai akademik universitas yang dibuat dengan native <a href="https://php.net/" target="_blank">PHP</a>.
-</h4>
+This project was archived in December 2026 and is read-only. You can still read, download and fork the code.
 
-<p></p>
+**Do not put it online as it is.** Access checks are missing, the login and password handling is weak, and the database code is unsafe. Use it on your own computer to learn from, not for real records.
 
-<p align="center">
-	<img src="https://img.shields.io/github/issues/syauqi/smeaify?style=flat-square">
-	<img src="https://img.shields.io/github/stars/syauqi/smeaify?style=flat-square"> 
-	<img src="https://img.shields.io/github/forks/syauqi/smeaify?style=flat-square">
-	<img src="https://img.shields.io/github/license/syauqi/learnify?style=flat-square">
-	<img src="https://img.shields.io/badge/maintained%3F-no-red.svg?style=flat-square">
-	<img src="https://img.shields.io/github/followers/syauqi.svg?style=flat-square&label=followers">
-</p>
+## What it does
 
-<p align="center">
-  <a href="#tentang">Tentang Project</a> •
-  <a href="#fitur">Fitur</a> •
-  <a href="#download">Download & Install</a> •
-  <a href="#akun">Akun Default</a> •
-  <a href="#dukungan">Dukungan</a> •
-  <a href="#lisensi">Lisensi</a>
-</p>
+The pages are in Indonesian.
 
-<p></p>
+**Public pages:** home, about, gallery and contact. These are static HTML.
 
-<h2 id="tentang">🏫 Tentang Smeaify</h2>
+**Students** can:
 
-Website pengelolaan data dan nilai akademik yang dilengkapi kontrak data mata kuliah serta penilaian yang dibuat untuk mempermudah sistem akademik di universitas.
+- register and log in
+- see the list of teachers, schedules and rooms
+- enroll in a subject ("kontrak mapel")
+- see their own subjects and grades
+- edit their own profile
 
-<p></p>
+**Admins** can:
 
-<h2 id="fitur">✨ Fitur Tersedia</h2>
+- see, edit and delete students
+- add, edit and delete teachers, schedules, rooms, subjects, enrollments and grades (A to E)
 
-- Autentikasi
-  - Login mahasiswa dan admin
-  - Daftar sebagai mahasiswa
-- Data Management
-  - Mahasiswa [kontrak mata kuliah dan melihat nilai]
-  - Dosen [input nilai]
+There is no login for teachers or lecturers. An admin enters the grades.
 
-<p></p>
+## Built with
 
-<h2 id="demo">🏠 Halaman Demo</h2>
+- Plain PHP with `mysqli`
+- MySQL or MariaDB
+- Bootstrap 4 (4.0.0 on the public pages, 4.3.1 on the login pages and in the panel)
+- jQuery (2.1.4 on the public pages, 3.3.1 in the panel) and DataTables 1.10.20
+- Argon Dashboard 1.1.0 for the panel, and the Colorlib template "Arcade" for the public pages
 
-Halaman demo untuk sementara tidak ada dikarenakan layanan hosting yang tidak tersedia untuk deploy aplikasi ini, kalian dapat mendownload aplikasi ini lalu menjalankan secara local di komputer anda.
+## Run it locally
 
-<p></p>
+The code was written for PHP 7. The SQL file was exported with PHP 7.2 and MariaDB 10.1, so a XAMPP version with PHP 7 is the closest match. PHP 7 no longer gets security updates, so use it only on your own computer.
 
-<h2 id="akun">🔑 Daftar Akun Tersedia</h2>
+1. Open a terminal in your web server folder (`htdocs` in XAMPP) and clone the project:
 
-Berikut adalah daftar akun untuk keperluan testing saat anda mencoba aplikasi pertama kali, namun anda juga bisa membuat akun dengan daftar di halaman pendaftaran
+   ```bash
+   git clone https://github.com/syauqi/smeaify.git
+   cd smeaify
+   ```
 
-| Role      | Username | Password   | URL                                      |
-| --------- | -------- | ---------- | ---------------------------------------- |
-| Admin     | admin    | admin      | http://localhost/smeaify/admin-login.php |
-| Mahasiswa | susi     | 123susi123 | http://localhost/smeaify/                |
+2. Start Apache and MySQL. Create a database named `smeaify` and import `database/smeaify.sql`. You can do this in phpMyAdmin or in a terminal (not PowerShell):
 
-<p></p>
+   ```bash
+   mysql -u root -e "CREATE DATABASE smeaify"
+   mysql -u root smeaify < database/smeaify.sql
+   ```
 
-<h2 id="syarat">💾 Prasyarat yang Diperlukan</h2>
+3. The default database login is user `root` with an empty password. If yours is different, change it in all three files:
 
-Berikut adalah daftar layanan dan aplikasi yang wajib dan diperlukan selama anda menjalankan aplikasi smeaify jika anda belum menginstall nya maka disarankan untuk menginstall nya terlebih dahulu
+   - `koneksi.php`
+   - `admin/example/koneksi.php`
+   - `admin/mahasiswa/koneksi.php`
 
-- PHP 7, 8 & Web Server [XAMPP, LAMPP, MAMP]
-- Web Browser [Chrome, Firefox, Safari & Opera]
-- Internet [Karena menggunakan banyak CDN]
+4. Make a copy of `index.html` and name it `index.php`. Many links, and the redirect after a failed login, go to `index.php`, but that file was never in the project.
 
-<p></p>
+   ```bash
+   cp index.html index.php
+   ```
 
-<h2 id="download">🐱‍💻 Panduan Menjalankan & Install Aplikasi</h2>
+5. Open `http://localhost/smeaify/`. Keep the internet on, because some scripts load from a CDN.
 
-Untuk menjalankan aplikasi atau web ini kamu harus install XAMPP atau web server lain dan mempunyai setidaknya satu web browser yang terinstall di komputer anda.
+### Accounts
 
-```bash
-# Clone repository ini atau download di
-$ git clone https://github.com/syauqi/smeaify.git
+- **Admin:** the sample admin account is in the SQL file, and its password must be changed. Open the `login` table in phpMyAdmin and set your own username and password. Then log in at `http://localhost/smeaify/admin-login.php`.
+- **Student:** register at `http://localhost/smeaify/registration.php`. The student number (NIS) must be 9 digits or less. The page does not show a success message. Then log in at `http://localhost/smeaify/login.php` with your username, not your email, because the student pages look up your data by username.
 
-# Buat database
-Buat database dengan nama "smeaify" di DMBS [phpmyadmin, dll]
+To try the grades, enroll the student in a subject first. The grade form only lists students who have an enrollment.
 
-# Upload database
-Arahkan folder ke smeaify/database/smeaify.sql & upload ke dbms [phpmyadmin]
+## Known limits
 
-# Buka browser
-http://localhost/smeaify/
+- Some menu links go to `jurusan.html` and `404.php`, which do not exist.
+- Three public pages (`service.html`, `blog.html` and `element.html`) are demo pages left over from the template.
+- Some student pages show "Edit" and "Hapus" (delete) items that lead to missing pages.
+- If a new enrollment or grade is not saved, check the SQL mode of your database. The forms send an empty ID, which strict mode refuses.
+- After some forms are saved, you may see a "headers already sent" warning instead of a redirect.
+- The contact form does not send anything.
+- The panel pages load an error tracking script (TrackJS) that came with the theme, and the public pages load a Tidio chat box. Remove both if you reuse the code.
+- There are no automated tests.
 
-# Enjoy, jika ingin login maka liat panduan akun diatas
-```
+## Credits
 
-<p></p>
+- Made by [Syauqizaidan Khairan Khalaf](https://github.com/syauqi).
+- Panel theme: [Argon Dashboard](https://www.creative-tim.com/product/argon-dashboard) by Creative Tim (MIT).
+- Public pages: "Arcade - Architecture" template by [Colorlib](https://colorlib.com) (CC BY 3.0).
+- If this project helped you, you can support the author on [Trakteer](https://trakteer.id/syaufy).
 
-<h2 id="dukungan">💌 Dukungan</h2>
+## License
 
-Kalian bisa mendukung saya di platform trakteer! Dukungan kalian akan sangat membantu untuk saya, namun dengan anda star project ini juga sudah sangat membantu lho!
+The [MIT licence](LICENSE) covers the author's own code. The bundled themes, images and libraries keep their own licences.
 
-<p></p>
+## Ringkasan (Bahasa Indonesia)
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img id="wse-buttons-preview" src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" style="border:0px;height:40px;" alt="Trakteer Saya"></a>
+Smeaify adalah website sekolah dengan panel admin sederhana untuk data siswa, guru, jadwal, ruangan, mata pelajaran, kontrak mapel dan nilai. Dibuat tahun 2020 sebagai project siswa SMK dengan PHP tanpa framework. Ini bukan website resmi sekolah. Tidak ada login untuk guru atau dosen, jadi nilai diisi oleh admin.
 
-<p></p>
+**Status (Desember 2026):** diarsipkan dan hanya bisa dibaca. Jangan dipasang di internet apa adanya, karena keamanannya belum cukup. Pakai hanya untuk belajar di komputer sendiri.
 
-<h2 id="kontribusi">🤝 Kontribusi</h2>
+Cara menjalankan:
 
-Contributions, issues and feature requests sangat saya apresiasi karena aplikasi ini jauh dari kata sempurna. Jangan ragu untuk pull request dan membuat perubahan pada project ini.
-
-Berhubung Project ini saya selesaikan sendiri, namun banyak fitur dan banyak hal yang bisa diperbaiki maka bantuan kalian sangat saya apresiasi.
-
-<p></p>
-
-<h2 id="lisensi">📝 Lisensi</h2>
-
-- Copyright © 2022 SYAUQIZAIDAN KHAIRAN KHALAF
-- Smeaify adalah aplikasi web open-source yang berlisensi dibawah lisensi MIT
-
----
-
-**<p align="center">Made with ❤️ by SYAUQIZAIDAN KHAIRAN KHALAF</p>**
+1. Pasang XAMPP dengan PHP 7, lalu clone project ini ke folder `htdocs`.
+2. Buat database `smeaify`, lalu import `database/smeaify.sql` lewat phpMyAdmin.
+3. Jika user atau password MySQL kamu berbeda, ubah di tiga file `koneksi.php` pada langkah 3 di atas.
+4. Salin `index.html` menjadi `index.php`.
+5. Buka `http://localhost/smeaify/`. Daftar siswa di `registration.php`, lalu login di `login.php` dengan username.
+6. Akun admin contoh ada di file SQL. Ganti password-nya di tabel `login`, lalu masuk lewat `admin-login.php`.
